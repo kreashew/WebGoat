@@ -68,6 +68,7 @@ public class HijackSessionAssignment implements AssignmentEndpoint {
   private void setCookie(HttpServletResponse response, String cookieValue, boolean secure) {
     Cookie cookie = new Cookie(COOKIE_NAME, cookieValue);
     cookie.setPath("/WebGoat");
+    cookie.setHttpOnly(true);
     // Some browsers do not store a secure cookie when the site uses HTTP.
     cookie.setSecure(secure);
     response.addCookie(cookie);

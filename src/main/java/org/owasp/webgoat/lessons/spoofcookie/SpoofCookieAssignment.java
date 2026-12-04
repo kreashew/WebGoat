@@ -59,6 +59,8 @@ public class SpoofCookieAssignment implements AssignmentEndpoint {
   public void cleanup(HttpServletResponse response) {
     Cookie cookie = new Cookie(COOKIE_NAME, "");
     cookie.setMaxAge(0);
+    cookie.setHttpOnly(true);
+    cookie.setSecure(true);
     response.addCookie(cookie);
   }
 
@@ -75,6 +77,7 @@ public class SpoofCookieAssignment implements AssignmentEndpoint {
       String newCookieValue = EncDec.encode(lowerCasedUsername);
       Cookie newCookie = new Cookie(COOKIE_NAME, newCookieValue);
       newCookie.setPath("/WebGoat");
+      newCookie.setHttpOnly(true);
       // Some browsers do not store a secure cookie when the site uses HTTP.
       newCookie.setSecure(secure);
       response.addCookie(newCookie);
